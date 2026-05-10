@@ -76,8 +76,10 @@ RUN_EVAL_TESTS=1 pytest tests/eval/ -v -m eval
 
 ## Docker
 
+Private `git+https` dependencies need a PAT as a build-arg (see `Makefile` / `.env`).
+
 ```bash
-docker build -t claim-pilot-ai .
+docker build --build-arg GITHUB_TOKEN="$GITHUB_TOKEN" -t claim-pilot-ai .
 docker run -p 9020:9020 --env-file .env claim-pilot-ai
 ```
 

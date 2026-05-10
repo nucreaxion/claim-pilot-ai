@@ -2,9 +2,16 @@
 # Claim Pilot AI - Makefile
 # ═══════════════════════════════════════════════════════════════════════════════
 
-.PHONY: help install install-eval test test-cov lint format build clean publish run eval-ragas eval-deepeval
+.PHONY: help install install-eval test test-cov lint format build clean publish run eval-ragas eval-deepeval \
+	docker docker-build docker-run
 
 .DEFAULT_GOAL := help
+
+-include .env
+export
+
+IMAGE_NAME ?= claim-pilot-ai
+ENV_FILE   ?= $(shell test -f .env && echo .env || echo env.example)
 
 help:
 	@echo ""
@@ -22,6 +29,9 @@ help:
 	@echo "  make run          Run AI service"
 	@echo "  make eval-ragas   Run Ragas on eval/golden_samples.jsonl"
 	@echo "  make eval-deepeval Run DeepEval on eval/golden_samples.jsonl"
+	@echo "  make docker-build Build image (GITHUB_TOKEN from .env for private deps)"
+	@echo "  make docker-run   Run container on port 9020"
+	@echo "  make docker       docker-build then docker-run"
 	@echo ""
 
 install:
@@ -69,3 +79,15 @@ eval-ragas:
 
 eval-deepeval:
 	python eval/run_deepeval_eval.py
+
+docker-build:
+	docker build --build-arg GITHUB_TOKEN=$(GITHUB_TOKEN) -t $(IMAGE_NAME) .
+
+docker-run:
+	docker run --rm --name claim-pilot-ai \
+		-p 9020:9020 \
+		--add-host=host.docker.internal:host-gateway \
+		--env-file $(ENV_FILE) \
+		$(IMAGE_NAME)
+
+docker: docker-build docker-run

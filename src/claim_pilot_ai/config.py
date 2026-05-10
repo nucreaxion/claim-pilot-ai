@@ -4,6 +4,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     environment: str = "dev"
+    debug: bool = Field(default=False, description="Verbose / development toggles")
+    log_level: str = Field(default="INFO", description="Logging level (e.g. DEBUG, INFO)")
     aws_region: str = "us-east-1"
     bedrock_model_id: str = "anthropic.claude-3-5-sonnet-20240620-v1:0"
     bedrock_embedding_model_id: str = "amazon.titan-embed-text-v2:0"

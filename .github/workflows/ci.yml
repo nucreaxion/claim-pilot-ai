@@ -11,6 +11,8 @@ on:
 env:
   PYTHON_VERSION: '3.11'
 
+# Private claim-pilot-core / claim-pilot-logging: optional repo secret PIP_GITHUB_TOKEN.
+
 jobs:
   # ════════════════════════════════════════════════════════════════
   # TEST
@@ -30,8 +32,15 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PIP_GITHUB_TOKEN: ${{ secrets.PIP_GITHUB_TOKEN }}
         run: |
           python -m pip install --upgrade pip
+          TOKEN="${PIP_GITHUB_TOKEN:-$GITHUB_TOKEN}"
+          if [ -n "$TOKEN" ]; then
+            git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+          fi
           pip install -e ".[dev]"
 
       - name: Run linting
