@@ -17,8 +17,8 @@ RUN git config --global url."https://x-access-token:${GITHUB_TOKEN}@github.com/"
 ENV GIT_TERMINAL_PROMPT=0
 
 WORKDIR /deps
-RUN git clone --depth 1 -b master https://github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-core.git claim-pilot-core \
-    && sed -i 's|github.com/claim-pilot/claim-pilot-logging|github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-logging|g' claim-pilot-core/pyproject.toml \
+RUN git clone --depth 1 -b master https://github.com/nucreaxion/claim-pilot-core.git claim-pilot-core \
+    && sed -i 's|github.com/claim-pilot/claim-pilot-logging|github.com/nucreaxion/claim-pilot-logging|g' claim-pilot-core/pyproject.toml \
     && sed -i 's|claim-pilot-logging.git@main|claim-pilot-logging.git@master|g' claim-pilot-core/pyproject.toml
 
 RUN pip install --no-cache-dir --upgrade pip \
@@ -28,8 +28,8 @@ WORKDIR /build
 COPY pyproject.toml README.md ./
 COPY src/ src/
 
-RUN sed -i 's|claim-pilot-core @ git+https://github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-core.git@master|claim-pilot-core @ file:///deps/claim-pilot-core|g' pyproject.toml \
-    && sed -i 's|claim-pilot-core @ git+https://github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-core.git@main|claim-pilot-core @ file:///deps/claim-pilot-core|g' pyproject.toml \
+RUN sed -i 's|claim-pilot-core @ git+https://github.com/nucreaxion/claim-pilot-core.git@master|claim-pilot-core @ file:///deps/claim-pilot-core|g' pyproject.toml \
+    && sed -i 's|claim-pilot-core @ git+https://github.com/nucreaxion/claim-pilot-core.git@main|claim-pilot-core @ file:///deps/claim-pilot-core|g' pyproject.toml \
     && pip install --no-cache-dir ".[docling]"
 
 FROM python:3.11-slim

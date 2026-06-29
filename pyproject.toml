@@ -20,7 +20,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "claim-pilot-core @ git+https://github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-core.git@master",
+    "claim-pilot-core @ git+https://github.com/nucreaxion/claim-pilot-ai.git@master",
     "fastapi>=0.115.6",
     "uvicorn[standard]>=0.34.0",
     "pydantic>=2.10.4",
@@ -52,8 +52,8 @@ dev = [
 ]
 
 [project.urls]
-Repository = "https://github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-ai.git"
-Issues = "https://github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-ai/issues"
+Repository = "https://github.com/nucreaxion/claim-pilot-ai.git"
+Issues = "https://github.com/nucreaxion/claim-pilot-ai/issues"
 
 [tool.hatch.metadata]
 allow-direct-references = true
